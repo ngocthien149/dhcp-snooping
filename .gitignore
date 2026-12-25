@@ -1,0 +1,36 @@
+# Virtual machines
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.qcow2
+*.iso
+
+# Archives
+*.tar
+*.tar.gz
+*.gz
+*.zip
+*.rar
+*.7z
+
+# Runtime data
+*.leases
+*.pid
+*.log
+*.pcap
+*.pcapng
+.gns3_perms
+
+# Sensitive files
+.env
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
