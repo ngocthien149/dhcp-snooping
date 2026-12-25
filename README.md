@@ -63,3 +63,41 @@ configuration. The complete GNS3 environment is not included.
 
 This project was conducted in an isolated laboratory environment
 for educational and research purposes.
+
+## Network Topology
+
+The experimental environment was implemented using GNS3,
+Docker containers and a Cisco IOSvL2 switch.
+
+![Network Topology](docs/images/topology.png)
+
+## Experimental Results
+
+### Before DHCP Snooping
+
+The client received an unauthorized DHCP configuration
+from an untrusted server.
+
+![Before Protection](docs/images/before.png)
+
+### DHCP Snooping and Rate Limiting
+
+DHCP Snooping was enabled on VLAN 1 to control DHCP
+server responses based on interface trust settings.
+
+| Interface | Trust Status | Rate Limit |
+| --- | --- | --- |
+| Gi0/1 | Trusted | Unlimited |
+| Gi0/2 | Untrusted | 15 pps |
+| Gi0/3 | Untrusted | 15 pps |
+| Gi1/0 | Untrusted | 15 pps |
+
+![DHCP Snooping](docs/images/snooping.png)
+
+### After DHCP Snooping
+
+The authorized DHCP server successfully assigned
+an IP address to the legitimate client.
+
+![After Protection](docs/images/after.png)
+
